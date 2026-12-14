@@ -57,3 +57,4 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
   - Baseline: passes.
   - This verifies that the starter frontend compiles, but it does not verify the unimplemented API-driven UI behavior covered by contract tests.
+
