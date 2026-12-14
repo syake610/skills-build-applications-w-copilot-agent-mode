@@ -38,10 +38,22 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Test plan
 
-Record the commands you run and what each failure means.
-
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
+  - Baseline: 4 of 5 tests fail.
+  - Missing required Mongoose fields cause the User, Team, Activity, and Workout validation failures.
+  - The remaining seed test passes, so seed-based idempotency is currently the only data-tier behavior observed to work.
 - API command: `npm run test:api --prefix octofit-tracker/backend`
+  - Baseline: 4 of 4 tests fail.
+  - A `501` for activity and team POST requests means those service paths are intentionally unimplemented rather than input-validation failures.
+  - An empty leaderboard means ranking and activity aggregation are not implemented.
+  - Workout suggestions return the strength workout for Mona instead of the endurance result, so recommendation matching and per-user ranking are not implemented.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
+  - Baseline: 15 of 15 tests fail.
+  - The activities, teams, leaderboard, and workouts views do not yet render API data or accessible loading, empty, and error states.
+  - The workout view does not request suggestions for `mona@example.com`, so route-specific API integration is missing.
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
+  - Baseline: passes.
+  - This verifies the TypeScript/backend build but does not verify the missing runtime behavior covered by contract tests.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+  - Baseline: passes.
+  - This verifies that the starter frontend compiles, but it does not verify the unimplemented API-driven UI behavior covered by contract tests.
